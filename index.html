@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171411">
+<title>Una noche para nosotros</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px 16px; color: #f8f1e7;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(154,108,65,.24), transparent 55%),
+      linear-gradient(145deg, #100f0d, #211a15 55%, #11100e);
+  }
+  .card {
+    width: min(100%, 460px); position: relative; overflow: hidden;
+    padding: 42px 28px 34px; text-align: center;
+    border: 1px solid rgba(220,184,132,.45); border-radius: 24px;
+    background: linear-gradient(160deg, rgba(48,38,29,.96), rgba(23,20,17,.98));
+    box-shadow: 0 24px 80px rgba(0,0,0,.48);
+  }
+  .card:before, .card:after {
+    content: "✦"; position: absolute; color: #c9a477; opacity: .7; font-size: 18px;
+  }
+  .card:before { top: 18px; left: 20px; }
+  .card:after { top: 18px; right: 20px; }
+  .eyebrow {
+    color: #d4b48a; text-transform: uppercase; letter-spacing: .24em;
+    font: 11px/1.5 Arial, sans-serif;
+  }
+  h1 { font-size: clamp(34px, 9vw, 46px); line-height: 1.08; font-weight: 400; margin: 20px 0 14px; }
+  .rule { width: 54px; height: 1px; margin: 24px auto; background: #b58c5d; }
+  .message { font-size: 18px; line-height: 1.7; color: #eee3d4; }
+  .time {
+    margin: 28px auto 10px; padding: 18px 12px; max-width: 240px;
+    border-top: 1px solid rgba(212,180,138,.35);
+    border-bottom: 1px solid rgba(212,180,138,.35);
+  }
+  .time small { display: block; color: #d4b48a; font: 10px Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+  .time strong { display: block; margin-top: 7px; font-size: 39px; font-weight: 400; letter-spacing: .04em; }
+  button {
+    margin-top: 26px; border: 1px solid #c6a174; border-radius: 999px;
+    padding: 14px 22px; color: #211810; background: #d4b48a;
+    font: 600 13px Arial,sans-serif; letter-spacing: .04em; cursor: pointer;
+    transition: transform .2s, background .2s;
+  }
+  button:active { transform: scale(.97); }
+  #surprise { display: none; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(212,180,138,.3); animation: appear .6s ease; }
+  #surprise p { margin: 8px 0; color: #f0dfc8; font-size: 19px; }
+  .signoff { margin-top: 30px; color: #d4b48a; font-size: 17px; font-style: italic; }
+  @keyframes appear { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">Tengo un plan para nosotros</div>
+    <h1>Esta noche,<br>tú y yo.</h1>
+    <div class="rule"></div>
+    <div class="message">
+      Amor, quiero que esta noche te pongas bonita y te prepares para salir conmigo.
+      <br><br>
+      Vamos a cenar en un lugar lindo. No tienes que preocuparte por nada: solo disfruta, déjate consentir y comparte conmigo una noche especial.
+    </div>
+    <div class="time">
+      <small>Quiero que estés lista a las</small>
+      <strong>7:15 PM</strong>
+    </div>
+    <div class="message" style="font-size:15px;color:#d9c9b5">
+      Así tendremos tiempo de salir tranquilos y llegar sin prisas. ❤️
+    </div>
+    <button type="button" onclick="document.getElementById('surprise').style.display='block'; this.textContent='¡Nos vemos esta noche!'; this.disabled=true;">
+      Un mensajito para ti
+    </button>
+    <section id="surprise" aria-live="polite">
+      <p>Lo único que tienes que hacer es venir con ganas de disfrutar. Yo me encargo del resto. ❤️</p>
+    </section>
+    <div class="signoff">Con cariño, para ti. ✨</div>
+  </main>
+</body>
+</html>
